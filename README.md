@@ -15,6 +15,7 @@ Static, responsive HTML, CSS and JavaScript. No framework, no package install, n
 | [ListIQ](https://www.szn4.design/dealer-listing-optimization-platform/) | B2B · AI-assisted UX | [Live](https://listing-quality-assistant.vercel.app/) | [Repo](https://github.com/SZN4Design/Listing-quality-assistant) |
 | [CallFlow — 311 Learning Lab](https://www.szn4.design/callflow-311-learning-lab/) | Learning experience · Service UX | [Code & working prototype](https://github.com/SZN4Design/callflow-311-learning-lab) | [Repo](https://github.com/SZN4Design/callflow-311-learning-lab) |
 | [Market Demand Forecaster](https://www.szn4.design/market-demand-forecaster/) | Data visualization | [Live](https://demand-flow-advisor.vercel.app/) | [Repo](https://github.com/SZN4Design/Demand-flow-advisor) |
+| [Beyond the Lot](https://www.szn4.design/beyond-the-lot/) | RV dealer acquisition · 360° tour · A/B test design | [Dealer site](https://www.szn4.design/beyond-the-lot/dealer/) · [Campaign assets](https://www.szn4.design/beyond-the-lot/dealer/campaign/#media) | [Source](beyond-the-lot/) |
 
 ## Routes
 
@@ -23,6 +24,8 @@ Static, responsive HTML, CSS and JavaScript. No framework, no package install, n
 - `/ui-ux-projects/`: all case studies
 - `/callflow-311-learning-lab/`: 311 customer-service learning and documentation case study
 - `/fragrancebuy-deals-vs-discovery/`, `/crvnchmode-designing-a-smarter-way-to-choose-a-car/`, `/dealer-listing-optimization-platform/` (ListIQ), `/market-demand-forecaster/`
+
+- `/beyond-the-lot/` includes the case study, the interactive dealer site in `dealer/` and the campaign overview in `dealer/campaign/`.
 
 The old `/welcome-1`, `/work` and `/projects` routes redirect to their current pages (see `vercel.json`).
 
@@ -64,7 +67,7 @@ The About page form posts to FormSubmit at `sabrina@szn4.design`. Delivery depen
 
 ## A note on data
 
-All five case studies are self-initiated concepts. Scores, forecasts, prices and metrics in the prototypes are illustrative, not measured results.
+All six case studies are self-initiated concepts. Scores, forecasts, prices and metrics in the prototypes are illustrative, not measured results.
 
 ---
 
