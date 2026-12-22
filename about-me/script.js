@@ -1,103 +1,60 @@
 (() => {
-  const reveals = [...document.querySelectorAll(".reveal")];
-  const focusLines = [...document.querySelectorAll(".focus-line")];
-  const imageFocus = [...document.querySelectorAll(".image-focus")];
-  const progressBar = document.getElementById("progressBar");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!("IntersectionObserver" in window)) return;
-  document.documentElement.classList.add("motion-ready");
-  // --- Basic reveal observer ---
-  const revealObserver = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.16, rootMargin: "0px 0px -5% 0px" }
-  );
-
-  reveals.forEach(el => revealObserver.observe(el));
-
-  if (reduceMotion) {
-    focusLines.forEach(el => el.classList.add("is-focused"));
-    reveals.forEach(el => el.classList.add("is-visible"));
-    return;
+  // FormSubmit redirects back here after an inquiry.
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    const receipt = document.getElementById('formSuccess');
+    receipt.hidden = false;
+    history.replaceState(history.state, '', location.pathname + '#contact');
+    receipt.scrollIntoView({block:'center', behavior:'instant'});
   }
 
-  let ticking = false;
+  // On phones the photo strip works with a swipe, arrow buttons or a keyboard.
+  const album = document.getElementById('album');
+  const photos = Array.from(album.children);
+  const controls = document.querySelector('.controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const status = document.getElementById('album-status');
+  const narrow = matchMedia('(max-width: 760px)');
+  let current = -1;
 
-  const clamp = (n, min, max) => Math.min(Math.max(n, min), max);
-
-  function updateScrollEffects() {
-    const vh = window.innerHeight;
-    const center = vh / 2;
-    const maxScroll = document.documentElement.scrollHeight - vh;
-
-    // Progress indicator.
-    if (progressBar) {
-      const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-      progressBar.style.width = `${clamp(progress, 0, 1) * 100}%`;
-    }
-
-    // Focus typography: strongest when a sentence reaches the viewport center.
-    focusLines.forEach(line => {
-      const r = line.getBoundingClientRect();
-      const c = r.top + r.height / 2;
-      const distance = Math.abs(center - c);
-      const p = clamp(1 - distance / (vh * .46), 0, 1);
-
-      line.classList.toggle("is-focused", p > .46);
-
-      // Fine-grained scale gives a "coming into focus" feel.
-      const scale = .94 + .06 * p;
-      line.style.transform = `scale(${scale.toFixed(4)})`;
-      line.style.opacity = (0.42 + 0.58 * p).toFixed(3);
-    });
-
-    // Image breathing: subtle scale only, intentionally not dramatic.
-    imageFocus.forEach(card => {
-      const r = card.getBoundingClientRect();
-      const c = r.top + r.height / 2;
-      const distance = Math.abs(center - c);
-      const p = clamp(1 - distance / (vh * .82), 0, 1);
-      const scale = .965 + .035 * p;
-      card.style.setProperty("--image-scale", scale.toFixed(4));
-      // preserve reveal translate/filter after it becomes visible
-      if (card.classList.contains("is-visible")) {
-        card.style.transform = `scale(${scale.toFixed(4)})`;
-      }
-    });
-
-    ticking = false;
+  function updatePhoto() {
+    if (!narrow.matches) return;
+    const center = album.scrollLeft + album.clientWidth / 2;
+    const distances = photos.map(photo => Math.abs(photo.offsetLeft + photo.offsetWidth / 2 - center));
+    const index = distances.indexOf(Math.min(...distances));
+    if (current === index) return;
+    current = index;
+    photos.forEach((photo, i) => photo.classList.toggle('adjacent', i !== current));
+    previous.disabled = index === 0;
+    next.disabled = index === photos.length - 1;
+    status.textContent = (index + 1) + ' of ' + photos.length + ', ' + photos[index].querySelector('h3').textContent;
   }
 
-  function requestTick() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(updateScrollEffects);
+  function move(step) {
+    const index = Math.max(0, Math.min(photos.length - 1, current + step));
+    const left = photos[index].offsetLeft - photos[0].offsetLeft;
+    album.scrollTo({left});
+  }
+
+  function layout() {
+    controls.hidden = !narrow.matches;
+    if (narrow.matches) {
+      album.tabIndex = 0;
+      updatePhoto();
+    } else {
+      album.removeAttribute('tabindex');
+      status.textContent = '';
+      current = -1;
     }
   }
 
-  updateScrollEffects();
-  window.addEventListener("scroll", requestTick, { passive: true });
-  window.addEventListener("resize", requestTick, { passive: true });
-})();
-
-
-// Contact form success state after FormSubmit redirect.
-(() => {
-  const params = new URLSearchParams(window.location.search);
-  const success = document.getElementById("formSuccess");
-
-  if (params.get("sent") === "1" && success) {
-    success.hidden = false;
-    success.scrollIntoView({ behavior: "smooth", block: "center" });
-
-    // Keep the URL tidy after showing confirmation.
-    window.history.replaceState({}, document.title, window.location.pathname + "#contact");
-  }
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  album.addEventListener('keydown', event => {
+    if (!narrow.matches || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  album.addEventListener('scroll', updatePhoto, {passive:true});
+  window.addEventListener('resize', layout, {passive:true});
+  layout();
 })();
