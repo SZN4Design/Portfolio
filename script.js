@@ -9,6 +9,27 @@
   addEventListener('scroll', shade, {passive:true});
   addEventListener('pageshow', shade);
 
+  // On small screens the secondary links collapse only after the button works.
+  const toggle = header.querySelector('.menu-toggle');
+  const mobile = matchMedia('(max-width: 760px)');
+  const closeMenu = (restoreFocus = false) => {
+    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+    toggle.setAttribute('aria-expanded','false');
+    if (restoreFocus) toggle.focus();
+  };
+  toggle.addEventListener('click', () => {
+    if (toggle.getAttribute('aria-expanded') === 'true') closeMenu();
+    else toggle.setAttribute('aria-expanded','true');
+  });
+  header.addEventListener('click', event => { if (event.target.closest('a')) closeMenu() });
+  document.addEventListener('pointerdown', event => { if (!header.contains(event.target)) closeMenu() });
+  document.addEventListener('focusin', event => { if (!header.contains(event.target)) closeMenu() });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true) });
+  mobile.addEventListener?.('change', () => closeMenu());
+  addEventListener('pageshow', () => closeMenu());
+  toggle.hidden = false;
+
+
   // Short, silent demonstrations of the sample data used by each case study.
   const factors = [['Budget',82],['Reliability',88],['Lifestyle',85],['Usage',79],['Resale',90]];
   const forecast = [['Toyota RAV4 Hybrid',94],['Honda CR-V',91],['Hyundai Tucson',88],['Tesla Model Y',86]];
@@ -67,8 +88,8 @@
     if (video) video.pause();
     card.classList.remove('is-playing');
     button.setAttribute('aria-pressed','false');
-    button.setAttribute('aria-label', 'Preview ' + card.querySelector('.project-title').textContent);
-    button.querySelector('span').textContent = 'Preview';
+    button.setAttribute('aria-label', button.dataset.label);
+    button.querySelector('span').textContent = button.dataset.caption;
     stage.remove();
   }
 
@@ -95,6 +116,7 @@
         caption.textContent = video.currentTime < 3.15 ? 'Your lot closes.' : 'The tour continues.';
       });
       video.addEventListener('playing', () => stage.classList.add('ready'));
+      video.addEventListener('ended', () => { if (session === active) stop() });
       video.play().catch(() => {
         if (session !== active) return;
         stop();
@@ -142,6 +164,8 @@
     const button = card.querySelector('.preview-control');
     if (!button) continue;
     const art = card.querySelector('.project-art');
+    button.dataset.label = button.getAttribute('aria-label');
+    button.dataset.caption = button.querySelector('span').textContent;
     button.hidden = false;
     art.addEventListener('pointermove', event => {
       if (hoverTimer !== undefined || event.pointerType !== 'mouse' || !hover.matches || reduced.matches ||
@@ -149,7 +173,7 @@
       hoverTimer = setTimeout(() => {
         hoverTimer=undefined;
         if (art.matches(':hover') && !reduced.matches && !document.hidden) start(card,true);
-      }, 330);
+      }, 750);
     });
     art.addEventListener('pointerleave', cancelHover);
     card.addEventListener('pointerleave', () => {
@@ -172,14 +196,9 @@
   addEventListener('pagehide',stop);
   reduced.addEventListener?.('change',stop);
   if ('IntersectionObserver' in window) {
-    const revealed = new WeakSet();
     const observe = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          if (revealed.has(entry.target)) continue;
-          revealed.add(entry.target);
-          if (!reduced.matches && entry.boundingClientRect.top>0) entry.target.classList.add('entering');
-        } else if (active?.card===entry.target) stop();
+        if (!entry.isIntersecting && active?.card===entry.target) stop();
       }
     });
     cards.forEach(card=>observe.observe(card));
