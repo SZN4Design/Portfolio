@@ -22,6 +22,8 @@
   <script src="/script.js" defer></script>
   <script src="/assets/projects.js" defer></script>
   <script src="/callflow-311-learning-lab/gallery.js" defer></script>
+  <link rel="stylesheet" href="/assets/stories.css">
+  <script defer src="/assets/stories.js"></script>
 </head>
 <body class="study callflow" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +41,6 @@
     </div>
   </header>
   <main id="main">
-
 <section class="cf-hero">
  <div class="shell cf-hero-inner">
   
@@ -49,8 +50,8 @@
     <h1 class="case-title"><span>CallFlow<span class="cf-period">.</span></span> <span><em>Clarity is a skill.</em></span></h1>
    </div>
    <div class="cf-hero-aside">
-    <p>I kept coming back to one question: what if better documentation started <em>during</em> the conversation, not after it?</p>
-    <div class="cf-hero-actions"><a class="cf-primary" href="https://callflow-311-learning-lab.vercel.app/" target="_blank" rel="noopener noreferrer">Try the live prototype ↗</a><a class="cf-code-link" href="https://github.com/SZN4Design/callflow-311-learning-lab" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a></div>
+    <p>I built a guided practice call to help new 311 agents ask the right follow-up and turn the answers into useful case notes.</p>
+    <div class="cf-hero-actions"><a class="cf-primary" href="https://callflow-311-learning-lab.vercel.app/" target="_blank" rel="noopener noreferrer">Try desktop prototype ↗</a><a class="cf-code-link" href="https://github.com/SZN4Design/callflow-311-learning-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
    </div>
   </div>
   <div class="cf-meta">
@@ -60,137 +61,21 @@
    <div><span>TECH</span><strong>HTML · CSS · JavaScript</strong></div>
   </div>
  </div>
-</section>
-<section class="cf-visual-section">
- <div class="shell">
-  <figure class="cf-hero-shot reveal"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/cover.jpg" aria-haspopup="dialog" aria-label="Open the full-resolution CallFlow desktop interface screenshot"><img src="/assets/projects/callflow-311-learning-lab/cover.jpg" width="2100" height="1513" alt="Actual CallFlow desktop prototype showing the caller's name at the top, two suggested property-tax questions, matching City resource links and the action panel" fetchpriority="high" decoding="async"></button><figcaption><span>ACTUAL PROTOTYPE / PROBING + ACTION</span><span>Desktop · Fictional caller · Click to browse all 8 images</span></figcaption></figure>
- </div>
-</section>
-
-<section class="cf-section cf-intro shell" id="overview">
- <div class="cf-label-col"><p class="eyebrow">01 / THE WHY</p></div>
- <div class="cf-main-col">
-  <h2>I wanted to teach the <em>habit,</em><br>not another system.</h2>
-  <p class="cf-lead">During my time in customer support, I noticed two quality issues that kept showing up: agents wouldn't always ask enough questions to fully understand the concern, and valuable details from phone calls weren't always making it into the notes.</p>
-  <p>To me, these weren't just documentation problems. They were clarity problems. It's easy to rush to a solution when you think you understand what someone needs. It's also easy to forget details once the call ends.</p>
-  <p>So I built CallFlow, a guided training experience for new agents to practise listening, asking the right questions, and turning a conversation into clear, useful documentation. <strong>It's not a CRM.</strong> It helps build the habits an agent can eventually take into any CRM.</p>
-  <div class="cf-quote">“You don't have to know every answer. You need to know what to ask—and where to look.”</div>
- </div>
-</section>
-
-<section class="cf-section cf-tint" id="experience">
- <div class="shell">
-  <p class="eyebrow">02 / THE EXPERIENCE</p>
-  <div class="cf-section-head"><h2>One conversation.<br><em>One clear step at a time.</em></h2><p>Inspired by the simplicity of a Typeform-style flow, I kept each stage focused so new agents aren't trying to remember everything at once.</p></div>
-  <div class="cf-flow" aria-label="CallFlow stages">
-   <div><span>01</span><strong>Gather</strong><small>Who am I speaking with?</small></div>
-   <div><span>02</span><strong>Understand</strong><small>Why are they calling?</small></div>
-   <div><span>03</span><strong>Paraphrase</strong><small>Did I get that right?</small></div>
-   <div><span>04</span><strong>Clarify + act</strong><small>What's missing? What next?</small></div>
-   <div><span>05</span><strong>Document</strong><small>What needs to be recorded?</small></div>
-  </div>
-  <div class="cf-two-images">
-   <figure class="cf-figure reveal"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/start.jpg" aria-haspopup="dialog" aria-label="Open full-size desktop CallFlow basics screenshot"><img src="/assets/projects/callflow-311-learning-lab/start.jpg" width="2500" height="1608" loading="lazy" decoding="async" alt="Actual desktop prototype showing basic information fields, a persistent caller name, and call-progress controls"></button><figcaption>Desktop / Start of call — the caller's name remains visible throughout.</figcaption></figure>
-   <div class="cf-note"><span class="cf-index">01 / DESIGN INTENTION</span><h3>Keep the person's name in sight.</h3><p>Once the agent enters a caller's name, it stays at the top beside <strong>Call in progress</strong>. Not because it's technically necessary, but because it's a quiet reminder that there's a real person on the other side of the line.</p><p>I wanted to encourage agents to use the name naturally and make the conversation feel personal, without another pop-up telling them what to do.</p></div>
-  </div>
-  <div class="cf-two-images cf-reverse">
-   <div class="cf-note"><span class="cf-index">02 / DESIGN INTENTION</span><h3>Repeat it back to understand it.</h3><p>Step 3 shows the reason for the call and asks the agent to paraphrase what they've heard, with room to add details they missed the first time.</p><p>Repeating and retrieving information are familiar parts of how we practise and remember things. I used that thinking to make the recap a small learning moment—not just another field to complete.</p><p class="cf-source-inline">Learning inspiration: <a href="https://gretchenschmelzer.com/blog-1/2015/1/11/understanding-learning-and-memory-the-neuroscience-of-repetition" target="_blank" rel="noopener noreferrer">Gretchen Schmelzer, “Understanding Learning and Memory: The Neuroscience of Repetition” ↗</a></p></div>
-   <figure class="cf-figure cf-desktop-frame reveal"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/paraphrase.jpg" aria-haspopup="dialog" aria-label="Open CallFlow paraphrase stage desktop screenshot"><img src="/assets/projects/callflow-311-learning-lab/paraphrase.jpg" width="2500" height="1661" loading="lazy" decoding="async" alt="Actual CallFlow desktop prototype with the caller's original reason, an additional-details field and call-type options in the paraphrase stage"></button><figcaption>Desktop / Step 03 — making space to check understanding before moving on.</figcaption></figure>
-  </div>
- </div>
-</section>
-
-<section class="cf-section shell" id="probing">
- <p class="eyebrow">03 / THE HEART OF IT</p>
- <div class="cf-section-head"><h2>Probing questions:<br><em>find the missing piece.</em></h2><p>This was the part I really wanted to get right. An agent shouldn't need to memorize every City service to help a caller. They need support narrowing down the concern.</p></div>
- <div class="cf-probe-grid">
-  <div class="cf-feature-card"><span>01 / RECOGNIZE</span><h3>Start with how people actually speak.</h3><p>Someone might say “my house taxes,” “the garbage truck skipped me,” or just “something's wrong with my bill.” The tool looks for everyday phrases, not only formal service names.</p></div>
-  <div class="cf-feature-card"><span>02 / CLARIFY</span><h3>Ask two useful questions, not ten.</h3><p>CallFlow checks what's already known and suggests up to two relevant questions. When a topic is vague, the first questions help identify the service before going any deeper.</p></div>
-  <div class="cf-feature-card"><span>03 / GUIDE</span><h3>Help the agent know where to look.</h3><p>The matched guide brings up links to official service information. If an answer reveals a more specific issue, the suggestions and reference links can change with it.</p></div>
-  <div class="cf-feature-card"><span>04 / REINFORCE</span><h3>Make progress visible.</h3><p>An answered question gets a clear completed state. It sounds small, but it's intentional: agents can see what they've confirmed and what still needs attention.</p></div>
- </div>
- <figure class="cf-figure cf-feature-shot reveal"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/probes.jpg" aria-haspopup="dialog" aria-label="Open high-resolution desktop probing and action screen"><img src="/assets/projects/callflow-311-learning-lab/probes.jpg" width="2500" height="1855" loading="lazy" decoding="async" alt="Actual CallFlow desktop screenshot showing two contextual property-tax questions, one marked answered, official reference links and three action options"></button><figcaption>Desktop / Two contextual questions, with a visible answered state and relevant service links.</figcaption></figure>
-<div class="cf-detail-grid">
-  <figure class="cf-detail-figure reveal"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/probe-detail.jpg" aria-haspopup="dialog" aria-label="Enlarge actual probing question panel"><img src="/assets/projects/callflow-311-learning-lab/probe-detail.jpg" width="1220" height="1510" loading="lazy" decoding="async" alt="Zoomed real desktop screenshot of CallFlow's contextual probing questions, answered indicator and City of Toronto reference links"></button><figcaption><strong>What to ask.</strong> Suggested questions appear with space to record the answer and links to verify the service.</figcaption></figure>
-  <figure class="cf-detail-figure reveal"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/action-detail.jpg" aria-haspopup="dialog" aria-label="Enlarge actual CallFlow action panel"><img src="/assets/projects/callflow-311-learning-lab/action-detail.jpg" width="1270" height="1080" loading="lazy" decoding="async" alt="Zoomed real desktop screenshot of CallFlow action options, hold reminder and required resolution comments"></button><figcaption><strong>What to do next.</strong> Resolution, continued troubleshooting or escalation stay alongside the guidance.</figcaption></figure>
-</div>
- <div class="cf-example">
-  <p class="eyebrow">AN EXAMPLE / PROPERTY TAX</p>
-  <div class="cf-example-steps">
-   <div><span>CALLER SAYS</span><p>“I need help with my house taxes.”</p></div>
-   <div><span>CALLFLOW MATCHES</span><p>Property Tax Billing</p></div>
-   <div><span>AGENT CLARIFIES</span><p>“Is it the amount, the due date or a payment?”</p></div>
-   <div><span>RESOURCE NARROWS</span><p>Property Tax Due Dates or Pre-Authorized Payments, depending on the answer</p></div>
-  </div>
-  <p class="cf-mini-note">The point isn't to automate judgment. It's to help the agent build the confidence to ask the right next question.</p>
- </div>
-</section>
-
-<section class="cf-section cf-data-section" id="library">
- <div class="shell">
-  <p class="eyebrow">04 / THE RESEARCH</p>
-  <div class="cf-section-head"><h2>Built from real demand.<br><em>Written for real language.</em></h2><p>I didn't want to make up a list of what I thought 311 agents might get asked. I used the City's published data to decide what deserved a guide.</p></div>
-  <div class="cf-stats">
-   <div><strong>1.58M</strong><span>311 customer contacts in 2025</span></div>
-   <div><strong>20</strong><span>Reviewed portfolio service guides</span></div>
-   <div><strong>2</strong><span>Maximum suggested questions at a time</span></div>
-  </div>
-  <div class="cf-research-grid">
-   <div class="cf-research-copy">
-    <h3>My research process</h3>
-    <p>I started with the <a href="https://www.toronto.ca/legdocs/mmis/2026/se/bgrd/backgroundfile-285059.pdf" target="_blank" rel="noopener noreferrer">City of Toronto's 2025 311 Key Metrics Report ↗</a>. I took the report's <strong>ten most common general inquiries</strong> and selected <strong>ten high-volume service-request categories</strong> from different divisions.</p>
-    <p>For example, property tax billing had <strong>84,422</strong> general inquiries, Vacant Home Tax had <strong>63,850</strong>, and damaged residential bin lids had <strong>24,768</strong> service requests in the 2025 report. These are reported contact or request volumes—not performance results from CallFlow.</p>
-    <p>From there I mapped common wording and alternate phrases to each guide, drafted two useful question templates, and linked the matching public information pages. If someone says “house taxes” rather than “Property Tax Billing,” the library still has a way to help.</p>
-    <p><strong>It's a local, rules-based library, not live AI.</strong> That choice keeps the training questions controlled and reviewable, without scraping City systems or sending callers' information to an external model.</p>
-   </div>
-   <div class="cf-library-card">
-    <p class="cf-library-kicker">A SMALL PEEK INSIDE THE LIBRARY</p>
-    <div><span>KEYWORD</span><strong>“house taxes”</strong></div>
-    <div><span>MATCHED GUIDE</span><strong>01 — Property Tax Billing</strong></div>
-    <div><span>QUESTION</span><strong>Bill amount, due date or payment?</strong></div>
-    <div><span>LINK</span><strong>Property Tax information ↗</strong></div>
-    <small>20 guides · Common-language aliases · Reviewed links · No live website scraping</small>
-   </div>
-  </div>
-  <div class="cf-update">
-   <span class="cf-update-tag">2026 / IMPORTANT UPDATE</span>
-   <h3>And I had to account for what changed.</h3>
-   <p>Starting January 1, 2026, residential Blue Bin recycling collection and related service inquiries moved from the City to <strong>Circular Materials</strong>. That means a training tool built around 2025 request volume can't just repeat last year's routing. I added an explicit referral distinction so the guidance reflects the new responsibility.</p>
-   <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/changes-to-recycling-program/" target="_blank" rel="noopener noreferrer">City of Toronto — recycling program changes ↗</a>
-  </div>
- </div>
-</section>
-
-<section class="cf-section shell" id="documentation">
- <p class="eyebrow">05 / THE HANDOFF</p>
- <div class="cf-section-head"><h2>Clear notes.<br><em>Without starting over.</em></h2><p>At the end of the call, the information the agent entered becomes a structured note they can review, edit and copy into their existing CRM. No second system to maintain.</p></div>
- <figure class="cf-figure cf-feature-shot reveal"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/notes.jpg" aria-haspopup="dialog" aria-label="Open high-resolution desktop call-notes screenshot"><img src="/assets/projects/callflow-311-learning-lab/notes.jpg" width="2500" height="1661" loading="lazy" decoding="async" alt="Actual desktop CallFlow call-complete screen showing progress, timestamps, caller information and copyable CRM documentation"></button><figcaption>Desktop / Call notes are created from the information the agent captured during the conversation.</figcaption></figure>
-<figure class="cf-note-closeup reveal"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/notes-detail.jpg" aria-haspopup="dialog" aria-label="Enlarge the answered questions and final action in the CallFlow notes"><img src="/assets/projects/callflow-311-learning-lab/notes-detail.jpg" width="1620" height="682" loading="lazy" decoding="async" alt="Actual zoomed desktop CRM-note editor showing the question and answer captured during probing, followed by the action taken and resolution comments"></button><figcaption><strong>A clearer handoff.</strong> The CRM-ready text includes the actual question, its answer and the action taken. This is a close-up of the prototype's editable notes field.</figcaption></figure>
- <div class="cf-three-points">
-  <div><span>01</span><h3>Only what was answered</h3><p>Answered probing questions and responses make it into the notes; empty prompts don't.</p></div>
-  <div><span>02</span><h3>Accountability at the end</h3><p>Call timestamps, actions and mandatory resolution comments help the next person understand what happened.</p></div>
-  <div><span>03</span><h3>Agent stays in control</h3><p>The summary is editable before copying. The tool organizes what was captured; it doesn't invent an answer or a resolution.</p></div>
- </div>
-</section>
-
-<section class="cf-section cf-reflection" id="reflection">
- <div class="shell cf-reflection-grid">
-  <div><p class="eyebrow">06 / WHAT I LEARNED</p><h2>The tool should eventually<br><em>teach itself out of a job.</em></h2></div>
-  <div>
-   <p>The best part of this project wasn't adding more fields. It was deciding which ones were actually worth asking. I wanted the interface to feel like a quiet assistant: a visible name, a gentle progress cue, a little confirmation when something's done, and somewhere useful to look when the answer isn't obvious.</p>
-   <p>CallFlow is a working, self-initiated prototype built with fictional caller information. I haven't measured its effect on real agents yet. If I took it further, I'd test whether new agents capture more complete notes, ask more relevant questions and rely less on prompts over time.</p>
-   <p><strong>Because the real goal isn't better form-filling. It's better habits that eventually feel second nature.</strong></p>
-   <div class="cf-source-links"><a href="https://www.toronto.ca/legdocs/mmis/2026/se/bgrd/backgroundfile-285059.pdf" target="_blank" rel="noopener noreferrer">2025 311 Key Metrics Report ↗</a><a href="https://gretchenschmelzer.com/blog-1/2015/1/11/understanding-learning-and-memory-the-neuroscience-of-repetition" target="_blank" rel="noopener noreferrer">Learning & repetition reference ↗</a><a href="https://github.com/SZN4Design/callflow-311-learning-lab" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-  </div>
- </div>
-</section>
+</section><nav class="story-nav" aria-label="Case study chapters"><div class="shell"><button aria-expanded="false" aria-controls="story-chapters" type="button" hidden><span>Jump to</span><b>Overview</b></button><div id="story-chapters"><a href="#overview">Overview</a><a href="#experience">Try a call</a><a href="#probing">Screens</a><a href="#decisions">Decisions</a><a href="#validation">Validation</a></div></div></nav><section class="story-section" id="overview"><div class="shell"><div class="story-split"><div class="story-copy"><p class="story-label">The problem</p><h2>One missed question can mean a second call.</h2><p>In customer support, I saw how a rushed guess could make its way into the notes. The next person had to piece the conversation back together.</p><p>I built a practice tool that helps new agents confirm the issue while the caller is still there.</p></div><div class="story-plan" id="library"><p class="story-label">Research / Toronto 311</p><dl><div><dt>1.58M contacts in 2025</dt><dd>Property tax billing alone accounted for 84,422 general inquiries in the City’s report.</dd></div><div><dt>20 service guides</dt><dd>I mapped everyday phrases to the ten most common general inquiries and ten high-volume service requests.</dd></div><div><dt>Up to two prompts</dt><dd>I limited the questions on screen so an agent can keep listening.</dd></div></dl></div></div><details class="story-fold"><summary>Sources and keeping the guides current</summary><div><p>I used the <a href="https://www.toronto.ca/legdocs/mmis/2026/se/bgrd/backgroundfile-285059.pdf" target="_blank" rel="noopener noreferrer">2025 311 Key Metrics Report ↗</a> to choose topics and considered how <a href="https://gretchenschmelzer.com/blog-1/2015/1/11/understanding-learning-and-memory-the-neuroscience-of-repetition" target="_blank" rel="noopener noreferrer">repetition supports learning ↗</a>. These volumes describe the City’s work.</p><p>Routing can change. For example, residential Blue Bin collection inquiries moved to Circular Materials in January 2026. I added a distinction in the guide using the <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/changes-to-recycling-program/" target="_blank" rel="noopener noreferrer">City’s recycling update ↗</a>.</p></div></details></div></section>
+<section class="story-section story-tint" id="experience"><div class="shell"><div class="story-split"><div class="story-copy"><p class="story-label">Interactive walkthrough</p><h2>Take a practice call.</h2><p>Jordan says, “I need help with my house taxes.” Walk through the conversation and decide which detail matters for the handoff.</p><p class="story-note">Five steps · Fictional caller · Runs on this page. Choose sample details only. Nothing is saved or sent.</p></div><div class="story-lab cf-demo"><div class="story-tools"><p class="story-label">Call in progress / Jordan</p><button class="story-reset" type="button" data-reset>Restart ↺</button></div>
+<ol class="cf-rail" aria-label="Call progress"><li>Gather</li><li>Understand</li><li>Paraphrase</li><li>Clarify</li><li>Document</li></ol>
+<div class="cf-task" tabindex="-1" aria-live="polite"></div>
+<div class="story-bottom"><button type="button" data-back class="story-reset">← Back</button><button type="button" data-next class="story-cta">Begin call →</button></div></div></div></div></section>
+<section class="story-section story-tint" id="probing"><div class="shell"><p class="story-label">Screen gallery</p><h2>What the agent sees.</h2><p class="story-desc">Open any screen to browse all eight desktop views. The conversation above is a shorter mobile-friendly example.</p><div class="story-gallery" role="group" aria-label="Design gallery"><div class="sg-tools" hidden><p aria-live="polite"></p><div><button type="button" aria-label="Previous screen">←</button><button type="button" aria-label="Next screen">→</button></div></div><figure class="story-slide" data-name="Probing and action"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/cover.jpg" aria-haspopup="dialog" aria-label="Open the full-resolution CallFlow desktop interface screenshot"><img src="/assets/projects/callflow-311-learning-lab/cover.jpg" width="2100" height="1513" alt="Actual CallFlow desktop prototype showing the caller's name at the top, two suggested property-tax questions, matching City resource links and the action panel" fetchpriority="high" decoding="async" loading="lazy"></button><figcaption>In the desktop version, questions sit beside the action panel.</figcaption></figure><figure class="story-slide" data-name="Gather"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/start.jpg" aria-haspopup="dialog" aria-label="Open full-size desktop CallFlow basics screenshot"><img src="/assets/projects/callflow-311-learning-lab/start.jpg" width="2500" height="1608" loading="lazy" decoding="async" alt="Actual desktop prototype showing basic information fields, a persistent caller name, and call-progress controls"></button><figcaption>The caller’s name stays visible throughout.</figcaption></figure><figure class="story-slide" data-name="Paraphrase"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/paraphrase.jpg" aria-haspopup="dialog" aria-label="Open CallFlow paraphrase stage desktop screenshot"><img src="/assets/projects/callflow-311-learning-lab/paraphrase.jpg" width="2500" height="1661" loading="lazy" decoding="async" alt="Actual CallFlow desktop prototype with the caller's original reason, an additional-details field and call-type options in the paraphrase stage"></button><figcaption>Agents can confirm the issue before choosing a service.</figcaption></figure><figure class="story-slide" data-name="Clarify"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/probes.jpg" aria-haspopup="dialog" aria-label="Open high-resolution desktop probing and action screen"><img src="/assets/projects/callflow-311-learning-lab/probes.jpg" width="2500" height="1855" loading="lazy" decoding="async" alt="Actual CallFlow desktop screenshot showing two contextual property-tax questions, one marked answered, official reference links and three action options"></button><figcaption>An answered prompt has a clear completed state.</figcaption></figure><figure class="story-slide" data-name="Suggested questions"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/probe-detail.jpg" aria-haspopup="dialog" aria-label="Enlarge actual probing question panel"><img src="/assets/projects/callflow-311-learning-lab/probe-detail.jpg" width="1220" height="1510" loading="lazy" decoding="async" alt="Zoomed real desktop screenshot of CallFlow's contextual probing questions, answered indicator and City of Toronto reference links"></button><figcaption>Two suggested questions and links to verify the service.</figcaption></figure><figure class="story-slide" data-name="Choose an action"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/action-detail.jpg" aria-haspopup="dialog" aria-label="Enlarge actual CallFlow action panel"><img src="/assets/projects/callflow-311-learning-lab/action-detail.jpg" width="1270" height="1080" loading="lazy" decoding="async" alt="Zoomed real desktop screenshot of CallFlow action options, hold reminder and required resolution comments"></button><figcaption>Agents can resolve the issue, ask for time or escalate.</figcaption></figure><figure class="story-slide" data-name="Documentation"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/notes.jpg" aria-haspopup="dialog" aria-label="Open high-resolution desktop call-notes screenshot"><img src="/assets/projects/callflow-311-learning-lab/notes.jpg" width="2500" height="1661" loading="lazy" decoding="async" alt="Actual desktop CallFlow call-complete screen showing progress, timestamps, caller information and copyable CRM documentation"></button><figcaption>The draft uses information entered during the call.</figcaption></figure><figure class="story-slide" data-name="Editable summary"><button type="button" class="cf-gallery-trigger" data-full-image="/assets/projects/callflow-311-learning-lab/notes-detail.jpg" aria-haspopup="dialog" aria-label="Enlarge the answered questions and final action in the CallFlow notes"><img src="/assets/projects/callflow-311-learning-lab/notes-detail.jpg" width="1620" height="682" loading="lazy" decoding="async" alt="Actual zoomed desktop CRM-note editor showing the question and answer captured during probing, followed by the action taken and resolution comments"></button><figcaption>A close-up of the answer and next action in the CRM note.</figcaption></figure></div></div></section>
+<section class="story-section" id="decisions"><div class="shell"><p class="story-label">Design decisions</p><h2>How much help is enough?</h2><div class="story-choices"><div><span>01</span><h3>Keep the name visible</h3><p>A persistent name gives the agent a small cue to speak to the person, even while looking up a service.</p></div><div><span>02</span><h3>Ask before routing</h3><p>“House taxes” points to Property Tax Billing. A follow-up distinguishes a payment question from a question about the due date.</p></div><div><span>03</span><h3>Draft only what was said</h3><p>The full prototype skips unanswered prompts and asks for a resolution comment. Agents can edit the final note before copying it.</p></div></div><div class="story-behind"><p class="story-label">Behind the decision</p><p>I chose a short guided conversation over a long checklist. The trade-off is an extra confirmation step. I’d keep it only if it helps agents correct misunderstandings.</p></div><details class="story-fold" id="documentation"><summary>How matching and documentation work</summary><div><p>The prototype matches phrases against a local service library. It uses rules and prepared questions. A vague concern should trigger clarification before a route is suggested. An agent still checks the official resource and owns the final note.</p></div></details></div></section>
+<section class="story-section story-tint" id="validation"><span id="reflection"></span><div class="shell"><div class="story-split"><div class="story-copy"><p class="story-label">Reflection</p><h2>The goal is independence.</h2><p>I’d judge the training by what agents remember when the prompts disappear. A polished note on a guided call is only the first step.</p></div><div class="story-plan"><p class="story-label">Proposed usability study</p><dl><div><dt>Task</dt><dd>Ask four trainees to take a practice call, then try a similar call without prompts. Swap the order for half the group.</dd></div><div><dt>Watch for</dt><dd>Relevant questions, accurate routing, missing details and unsupported claims in the notes.</dd></div><div><dt>If it falls short</dt><dd>If trainees rely on prompts, fade the hints during repeat practice and let them request help.</dd></div></dl></div></div></div></section>
 <section class="cf-next">
  <div class="shell cf-next-inner">
   <div><p class="eyebrow">EXPLORE MORE</p><h2>Curious how it <em>works?</em></h2><p>Try the live prototype, or explore the code and locally stored service-guide library on GitHub.</p></div>
-  <div class="cf-next-links"><a href="https://callflow-311-learning-lab.vercel.app/" target="_blank" rel="noopener noreferrer">Try the live prototype ↗</a><a href="https://github.com/SZN4Design/callflow-311-learning-lab" target="_blank" rel="noopener noreferrer">Explore the code on GitHub ↗</a></div>
+  <div class="cf-next-links"><a href="https://callflow-311-learning-lab.vercel.app/" target="_blank" rel="noopener noreferrer">Try desktop prototype ↗</a><a href="https://github.com/SZN4Design/callflow-311-learning-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
  </div>
 </section>
-  </main>
+</main>
   <nav class="project-switcher wrap" aria-label="More case studies">
     <a href="/ui-ux-projects/"><span>Back to</span><strong>My Work</strong></a>
     <a href="/beyond-the-lot/"><span>Next project</span><strong>Beyond the Lot <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></strong></a>
