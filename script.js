@@ -28,7 +28,7 @@
   mobile.addEventListener?.('change', () => closeMenu());
   addEventListener('pageshow', () => closeMenu());
   toggle.hidden = false;
-
+  if (!cards.length) return;
 
   // Short, silent demonstrations of the sample data used by each case study.
   const factors = [['Budget',82],['Reliability',88],['Lifestyle',85],['Usage',79],['Resale',90]];

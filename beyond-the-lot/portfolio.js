@@ -6,6 +6,7 @@ const animateIn=node=>{
   if(!reduced.matches&&node.animate)node.animate([{opacity:.36,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:270,easing:'ease-out'})
 }
 function mark(group,selected){for(const item of group)item.setAttribute('aria-pressed',String(item===selected))}
+const mainHeader=one('.portfolio-nav')
 const bar=one('.chapters')
 const picker=one('#section-picker')
 const compact=matchMedia('(max-width:760px)')
@@ -25,7 +26,7 @@ const sections=all('.chapters a[href^="#"]').map(link=>({link,el:one(link.hash)}
 let current=null,scheduled=false
 function highlight(){
   scheduled=false
-  const limit=bar.offsetHeight+Math.min(210,innerHeight*.22)
+  const limit=mainHeader.offsetHeight+bar.offsetHeight+Math.min(210,innerHeight*.22)
   let item=sections[0]
   for(const section of sections)if(section.el.getBoundingClientRect().top<=limit)item=section
   if(current===item.link)return
